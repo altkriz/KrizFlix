@@ -19,7 +19,7 @@
 
 ## Screenshots
 
-| Home (Dark Mode) | Movie Details | Choose Source | Settings (Light Mode) |
+| Home (Dark Mode) | Movie Details | Choose Source | About MOME |
 | :---: | :---: | :---: | :---: |
 | <img src="screenshots/home_dark.jpg" width="210" alt="MOME Home Dark Mode" /> | <img src="screenshots/details.jpg" width="210" alt="MOME Movie Details" /> | <img src="screenshots/sources.jpg" width="210" alt="MOME Choose Source Drawer" /> | <img src="screenshots/settings_light.jpg" width="210" alt="MOME Settings Light Mode" /> |
 

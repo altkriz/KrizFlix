@@ -19,12 +19,16 @@
 
 ## Screenshots
 
-| Home (Dark Mode) | Movie Details | Choose Source | About MOME |
+| Profile system| Home | Show Details | Series with episodes |
 | :---: | :---: | :---: | :---: |
-| <img src="screenshots/home_dark.jpg" width="210" alt="MOME Home Dark Mode" /> | <img src="screenshots/details.jpg" width="210" alt="MOME Movie Details" /> | <img src="screenshots/sources.jpg" width="210" alt="MOME Choose Source Drawer" /> | <img src="screenshots/settings_light.jpg" width="210" alt="MOME Settings Light Mode" /> |
+| <img src="screenshots/profile.jpg" width="210" alt="MOME Home Dark Mode" /> | <img src="screenshots/mome.jpg" width="210" alt="MOME Movie Details" /> | <img src="screenshots/show.jpg" width="210" alt="MOME Choose Source Drawer" /> | <img src="screenshots/series.jpg" width="210" alt="MOME Settings Light Mode" /> |
 
 ---
+| Anime Home| 4k Streaming | Browse as catagory | Support MOME |
+| :---: | :---: | :---: | :---: |
+| <img src="screenshots/anime.jpg" width="100" alt="MOME Home Dark Mode" /> | <img src="screenshots/4k.jpg" width="100" alt="MOME Movie Details" /> | <img src="screenshots/catagory.jpg" width="100" alt="MOME Choose Source Drawer" /> | <img src="screenshots/support.jpg" width="100" alt="MOME Settings Light Mode" /> |
 
+---
 ## Features
 
 - **Dark & Light Mode Switcher** — Seamlessly toggle between Dark Mode, AMOLED Pure Black, and Light Mode from Settings or the navigation drawer.

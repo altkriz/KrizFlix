@@ -490,7 +490,7 @@ internal fun WatchScreen(
                                     "$provider · ${current.title}"
                                 provider.isNotBlank() -> provider
                                 current?.title?.isNotBlank() == true && current.title != title -> current.title
-                                else -> "MOME"
+                                else -> "KrizFlix"
                             }
                         }
                         val activeCastStream = castState.isConnected && castState.isCastingMedia
@@ -727,7 +727,7 @@ internal fun WatchScreen(
                     "$provider · ${current.title}"
                 provider.isNotBlank() -> provider
                 current?.title?.isNotBlank() == true && current.title != title -> current.title
-                else -> "MOME"
+                else -> "KrizFlix"
             }
         }
         WatchCastSheet(

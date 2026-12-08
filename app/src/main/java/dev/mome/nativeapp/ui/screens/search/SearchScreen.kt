@@ -212,7 +212,7 @@ internal fun SearchScreen(
                             style = searchTextStyle.copy(fontSize = 34.sp, fontWeight = FontWeight.Bold, letterSpacing = (-0.5).sp),
                         )
                         Image(
-                            painterResource(R.drawable.mome_icon),
+                            painterResource(R.drawable.krizflix_app_icon_1796758727347),
                             contentDescription = "Settings",
                             modifier = Modifier.size(38.dp).clip(CircleShape).pressAction(onClick = onOpenSettings),
                             contentScale = ContentScale.Crop,

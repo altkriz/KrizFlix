@@ -178,7 +178,7 @@ internal fun BackdropSample(layer: GraphicsLayer, origin: Offset, modifier: Modi
     val density = LocalDensity.current.density
     val effect = remember(bounds, density, lens) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) null else {
-            val radius = (if (lens) 8f else 24f) * density
+            val radius = (if (lens) 6f else 14f) * density
             val blur = android.graphics.RenderEffect.createBlurEffect(radius, radius, android.graphics.Shader.TileMode.CLAMP)
             if (lens && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && bounds.width > 0 && bounds.height > 0) {
                 val shader = RuntimeShader(synopsisLensShader)
@@ -190,8 +190,12 @@ internal fun BackdropSample(layer: GraphicsLayer, origin: Offset, modifier: Modi
         }
     }
     Canvas(
-        modifier.onGloballyPositioned { position = it.positionInRoot() }
-            .onSizeChanged { bounds = it }
+        modifier
+            .onGloballyPositioned {
+                val p = it.positionInRoot()
+                if (p != position) position = p
+            }
+            .onSizeChanged { if (it != bounds) bounds = it }
             .graphicsLayer { renderEffect = effect },
     ) {
         val offset = position - origin

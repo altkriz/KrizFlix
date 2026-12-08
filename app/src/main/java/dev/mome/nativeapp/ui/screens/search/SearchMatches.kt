@@ -19,9 +19,11 @@ import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import dev.mome.nativeapp.Movie
 import dev.mome.nativeapp.NativeProviderManager
 import dev.mome.nativeapp.ProviderContentRef
@@ -206,8 +208,17 @@ private fun TopTitleResult(item: TitleResult) {
 
 @Composable
 internal fun PosterCard(title: String, image: String, modifier: Modifier = Modifier.width(124.dp), open: () -> Unit) {
+    val context = LocalContext.current
+    val request = remember(context, image) {
+        ImageRequest.Builder(context)
+            .data(image)
+            .size(360, 540)
+            .allowHardware(true)
+            .crossfade(120)
+            .build()
+    }
     Column(modifier.clip(MomeArtShape).pressAction(onClick = open)) {
-        AsyncImage(image, null, Modifier.fillMaxWidth().aspectRatio(2f / 3f).clip(MomeArtShape)
+        AsyncImage(request, null, Modifier.fillMaxWidth().aspectRatio(2f / 3f).clip(MomeArtShape)
             .background(MomeSurface).border(.5.dp, MomeEdge, MomeArtShape), contentScale = ContentScale.Crop)
         Text(title, Modifier.padding(start = 2.dp, end = 2.dp, top = 7.dp, bottom = 3.dp),
             color = MomeOnSurface, style = MaterialTheme.typography.titleSmall,

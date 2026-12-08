@@ -97,7 +97,7 @@ class NativeProviderRepository(context: Context) {
         val bundled = (0 until entries.length()).asSequence()
             .mapNotNull { entries.optJSONObject(it)?.let { item -> parseProvider(item, source) } }
             .firstOrNull { it.value == BUILTIN_PROVIDER_VALUE }
-            ?: error("Bundled MOME provider metadata is missing.")
+            ?: error("Bundled KrizFlix provider metadata is missing.")
 
         val existing = installedProviders().firstOrNull { it.value == bundled.value && it.source.author == source.author }
         if (existing?.version == bundled.version && getProviderModule(bundled.value, source.author) != null) return@withContext existing
@@ -106,7 +106,7 @@ class NativeProviderRepository(context: Context) {
             val body = runCatching {
                 appContext.assets.open("builtin-mome/$name.js").bufferedReader().use { it.readText() }
             }.getOrNull()
-            if (body == null && name in REQUIRED_MODULES) error("Bundled MOME module '$name.js' is missing.")
+            if (body == null && name in REQUIRED_MODULES) error("Bundled KrizFlix module '$name.js' is missing.")
             body?.let { name to it }
         }.toMap()
         persistModuleSet(bundled, moduleSources)

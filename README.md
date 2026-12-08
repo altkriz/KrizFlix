@@ -1,15 +1,16 @@
-# MOME
+# KrizFlix
 
 <p align="center">
-  <img src="app/src/main/res/drawable-nodpi/mome_typography_logo.webp" alt="MOME" height="56" />
+  <img src="app/src/main/res/drawable/krizflix_app_icon_1796758727347.jpg" alt="KrizFlix" width="108" />
 </p>
 
 <p align="center">
-  <strong>A modern, native Android media streaming &amp; catalog app built with Kotlin and Jetpack Compose.</strong>
+  <strong>A fast, native Android media streaming &amp; catalog app built with Kotlin and Jetpack Compose.</strong>
 </p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Platform Android" />
+  <img src="https://img.shields.io/badge/Refresh%20Rate-120Hz%20%2F%20144Hz-E50914?style=flat-square" alt="120Hz / 144Hz Support" />
   <img src="https://img.shields.io/badge/Version-1.0.0%20(2009)-111111?style=flat-square" alt="Version 1.0.0" />
   <img src="https://img.shields.io/badge/Min%20SDK-24-blue?style=flat-square" alt="Min SDK 24" />
   <img src="https://img.shields.io/badge/License-MIT-brightgreen?style=flat-square" alt="MIT License" />
@@ -17,27 +18,16 @@
 
 ---
 
-## Screenshots
-
-| Profile system| Home | Show Details | Series with episodes |
-| :---: | :---: | :---: | :---: |
-| <img src="screenshots/profile.jpg" width="210" alt="MOME Home Dark Mode" /> | <img src="screenshots/mome.jpg" width="210" alt="MOME Movie Details" /> | <img src="screenshots/show.jpg" width="210" alt="MOME Choose Source Drawer" /> | <img src="screenshots/series.jpg" width="210" alt="MOME Settings Light Mode" /> |
-
----
-| Anime Home| 4k Streaming | Browse as catagory | Support MOME |
-| :---: | :---: | :---: | :---: |
-| <img src="screenshots/anime.jpg" width="100" alt="MOME Home Dark Mode" /> | <img src="screenshots/4k.jpg" width="100" alt="MOME Movie Details" /> | <img src="screenshots/catagory.jpg" width="100" alt="MOME Choose Source Drawer" /> | <img src="screenshots/support.jpg" width="100" alt="MOME Settings Light Mode" /> |
-
----
 ## Features
 
-- **Dark & Light Mode Switcher** — Seamlessly toggle between Dark Mode, AMOLED Pure Black, and Light Mode from Settings or the navigation drawer.
-- **Dynamic Edge-to-Edge UI** — Built with Jetpack Compose and Material Design 3, featuring adaptive ambient artwork palettes, frosted glass navigation chrome, and smooth transitions.
-- **Modular Source & Provider Manager** — Switch sources directly from the **Choose source** drawer and jump straight into Provider Manager via **`+ Add new source`** to install, manage, or test catalog providers.
-- **Native Playback Engine** — Powered by AndroidX Media3 (ExoPlayer) with FFmpeg software audio/video decoding, HLS & DASH support, customizable subtitles, aspect ratios, playback speed, and Picture-in-Picture mode.
-- **Google Cast Integration** — Stream directly to Cast-enabled TVs and speakers with a built-in mini cast bar and expanded playback controller.
-- **Watchlist, Continue Watching & Downloads** — Resume where you left off across providers or local files, bookmark favorite titles, and save media for offline viewing.
-- **Clean, Pop-up-Free Experience** — Zero intrusive startup or update pop-ups.
+- **Native High Refresh Rate (120Hz / 144Hz)** — Automatically selects the display's highest native refresh rate with Android 14+ touch frame-rate boost, hardware-accelerated rendering, downsampled poster decoding, and optimized GPU blur passes for smooth scrolling.
+- **Dark, AMOLED & Light Themes** — Seamlessly switch between Dark Mode, AMOLED Pure Black, and Light Mode from Settings or the navigation drawer.
+- **Dynamic Edge-to-Edge Material 3 UI** — Built with Jetpack Compose featuring adaptive artwork color palettes, frosted glass floating navigation chrome, proper system bar insets, and fluid transitions.
+- **Modular Source & Provider Manager** — Switch catalog sources directly from the **Choose source** drawer or open **Provider Manager** (`+ Add new source`) to install, manage, or test providers inside a sandboxed runtime.
+- **Native Playback Engine** — Powered by AndroidX Media3 (ExoPlayer) with FFmpeg software audio/video decoding, HLS & DASH support, customizable subtitles, aspect ratios, playback speed, sleep timer, and Picture-in-Picture mode.
+- **Google Cast Integration** — Cast directly to Chromecast-enabled TVs and speakers with a built-in mini cast bar and expanded playback controls.
+- **Watchlist, Continue Watching & Offline Downloads** — Resume playback across providers or local video files, bookmark favorites, and download movies or episodes in the background via WorkManager.
+- **Private & Clean** — Zero ads, zero analytics or crash-tracking SDKs, and zero intrusive pop-ups.
 
 ---
 
@@ -45,8 +35,10 @@
 
 | Property | Value |
 | :--- | :--- |
-| **App Name** | MOME |
-| **Package Name** | `com.mome.tpxstudio` |
+| **App Name** | KrizFlix |
+| **Application ID** | `com.kriztech.krizflix` |
+| **Author** | [Kashif Raza](https://github.com/altkriz) (`@altkriz`) |
+| **Repository** | [github.com/altkriz/KrizFlix](https://github.com/altkriz/KrizFlix) |
 | **Version Name** | `1.0.0` |
 | **Version Code** | `2009` |
 | **Min SDK** | Android 7.0 (API 24) |
@@ -57,7 +49,7 @@
 
 ## Tech Stack
 
-- **UI**: Jetpack Compose, Material 3, Coil (`coil-compose`)
+- **UI & Graphics**: Jetpack Compose, Material 3, Coil (`coil-compose`)
 - **Media & Streaming**: AndroidX Media3 (ExoPlayer, HLS, DASH, MediaSession, UI), Jellyfin Media3 FFmpeg Decoder, NanoHTTPD, libtorrent4j
 - **Casting**: Google Cast Framework (`play-services-cast-framework`), AndroidX MediaRouter
 - **Networking & Background**: OkHttp, Kotlin Coroutines & Flow, AndroidX WorkManager
@@ -73,8 +65,8 @@
 
 ### Build Debug APK
 ```bash
-git clone <your-repository-url>
-cd mome
+git clone https://github.com/altkriz/KrizFlix.git
+cd KrizFlix
 ./gradlew assembleDebug
 ```
 
@@ -93,20 +85,23 @@ app/build/outputs/apk/debug/app-debug.apk
 │   ├── build.gradle.kts
 │   └── src/main/
 │       ├── AndroidManifest.xml
-│       ├── assets/
-│       ├── java/dev/mome/nativeapp/
-│       │   ├── backend/        # Provider runtime, repositories, torrent & downloads
-│       │   └── ui/             # Compose screens, theme, player, cast & components
-│       └── res/                # Drawables, adaptive launcher icon, typography & strings
-├── screenshots/                # App UI screenshots referenced in README.md
+│       ├── assets/             # Sandboxed provider runtime & bundled catalog modules
+│       ├── java/               # Kotlin source code (backend, player, downloads & Compose UI)
+│       └── res/                # Drawables, adaptive KrizFlix launcher icon, fonts & strings
 ├── LICENSE                     # MIT License
 └── README.md
 ```
 
 ---
 
+## Author
+
+Developed and maintained by **Kashif Raza** ([@altkriz](https://github.com/altkriz)).
+
+---
+
 ## License
 
-This project is open source and licensed under the **MIT License**. Anyone is free to copy, use, modify, merge, publish, distribute, sublicense, and/or sell copies of this code.
+Copyright (c) 2026 **Kashif Raza** ([@altkriz](https://github.com/altkriz)).
 
-See the [LICENSE](LICENSE) file for the full license text.
+This project is open source and licensed under the **MIT License**. See the [LICENSE](LICENSE) file for the full license text.

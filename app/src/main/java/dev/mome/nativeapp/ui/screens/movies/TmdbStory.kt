@@ -256,7 +256,7 @@ private fun StoryPages(data: TmdbStoryData, fallbackTitle: String, fallbackOverv
                                     webViewClient = WebViewClient()
                                     webChromeClient = WebChromeClient()
                                     val trailerUrl = "https://www.youtube.com/embed/" + Uri.encode(data.trailerKey) +
-                                        "?playsinline=1&rel=0&modestbranding=1&origin=https%3A%2F%2Fmome.app"
+                                        "?playsinline=1&rel=0&modestbranding=1&origin=https%3A%2F%2Fkrizflix.app"
                                     val html = """
                                         <!doctype html>
                                         <html><head><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
@@ -265,7 +265,7 @@ private fun StoryPages(data: TmdbStoryData, fallbackTitle: String, fallbackOverv
                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></body></html>
                                     """.trimIndent()
-                                    loadDataWithBaseURL("https://mome.app/", html, "text/html", "UTF-8", null)
+                                    loadDataWithBaseURL("https://krizflix.app/", html, "text/html", "UTF-8", null)
                                 } }, update = {}, onRelease = { it.destroy() },
                             )
                             Text(data.trailerName.ifBlank { data.title + " trailer" }, color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.SemiBold)

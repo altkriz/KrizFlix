@@ -321,7 +321,7 @@ internal class NativeDownloadRepository(context: Context) {
     }
 
     private fun outputFile(title: String, extension: String): File {
-        val safe = title.replace(Regex("[^A-Za-z0-9._ -]"), "_").trim().take(70).ifBlank { "MOME" }
+        val safe = title.replace(Regex("[^A-Za-z0-9._ -]"), "_").trim().take(70).ifBlank { "KrizFlix" }
         val directory = appContext.getExternalFilesDir(Environment.DIRECTORY_MOVIES) ?: File(appContext.filesDir, "downloads")
         return File(directory, "${safe}_${System.currentTimeMillis()}.$extension")
     }
@@ -422,7 +422,7 @@ internal class NativeDownloadRepository(context: Context) {
     companion object {
         private val lock = Any()
         const val INPUT_ID = "downloadId"
-        const val WORK_TAG = "mome-download"
+        const val WORK_TAG = "krizflix-download"
         const val PREFERENCES = "native-downloads"
         const val KEY_RECORDS = "records"
         const val CONNECT_TIMEOUT_MS = 20_000
@@ -430,7 +430,7 @@ internal class NativeDownloadRepository(context: Context) {
         const val CHECKPOINT_BYTES = 512 * 1024L
         const val USER_AGENT = "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36"
         private val ACTIVE_STATUSES = setOf(NativeDownloadStatus.QUEUED, NativeDownloadStatus.DOWNLOADING, NativeDownloadStatus.PAUSED)
-        private fun workName(id: String) = "mome-download-$id"
+        private fun workName(id: String) = "krizflix-download-$id"
     }
 }
 

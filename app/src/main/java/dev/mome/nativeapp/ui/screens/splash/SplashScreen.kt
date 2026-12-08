@@ -331,18 +331,18 @@ internal fun MomeSplashScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer { alpha = backgroundAlpha.value }
-                .background(Color.Black),
+                .background(Color(0xFF09090B)),
         )
 
         val totalScale = emblemBreathScale.value * exitZoomScale.value
         val iconReveal = ((leg1Progress.value * 0.6f) + (leg2Progress.value * 0.4f)).coerceIn(0f, 1f)
 
         Image(
-            painter = painterResource(R.drawable.mome_icon),
-            contentDescription = "MOME Icon",
+            painter = painterResource(R.drawable.krizflix_app_icon_1796758727347),
+            contentDescription = "KrizFlix Icon",
             modifier = Modifier
-                .size(136.dp)
-                .clip(RoundedCornerShape(32.dp))
+                .size(144.dp)
+                .clip(RoundedCornerShape(34.dp))
                 .graphicsLayer {
                     val s = (0.72f + 0.28f * iconReveal) * totalScale
                     scaleX = s

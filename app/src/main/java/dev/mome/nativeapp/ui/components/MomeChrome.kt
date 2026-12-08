@@ -74,11 +74,19 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import dev.mome.nativeapp.ProviderExtension
 import dev.mome.nativeapp.R
 
@@ -449,11 +457,11 @@ internal fun ProviderDrawerPanel(
 
                 Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
                     Column(Modifier.padding(start = 22.dp, end = 16.dp, top = 20.dp, bottom = 14.dp)) {
-                        Image(
-                            painter = painterResource(R.drawable.mome_typography_logo),
-                            contentDescription = "MOME",
-                            modifier = Modifier.height(34.dp).padding(bottom = 10.dp),
-                            contentScale = ContentScale.Fit,
+                        KrizFlixWordmark(
+                            onDarkOverlay = false,
+                            fontSize = 24.sp,
+                            showEmblem = true,
+                            modifier = Modifier.padding(bottom = 10.dp),
                         )
                         Row(
                             Modifier.fillMaxWidth(),
@@ -515,11 +523,12 @@ internal fun ProviderDrawerPanel(
                                     .padding(horizontal = 14.dp, vertical = 13.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
-                                if (provider.value.equals("mome", true) || provider.value.equals("airflix", true)) {
+                                if (provider.value.equals("krizflix", true) || provider.value.equals("mome", true) || provider.value.equals("airflix", true)) {
                                     Image(
-                                        painter = painterResource(R.drawable.mome_icon),
-                                        contentDescription = null,
+                                        painter = painterResource(R.drawable.krizflix_app_icon_1796758727347),
+                                        contentDescription = "KrizFlix",
                                         modifier = Modifier.size(25.dp).clip(RoundedCornerShape(6.dp)),
+                                        contentScale = ContentScale.Crop,
                                     )
                                 } else if (provider.icon.isNotBlank()) {
                                     AsyncImage(provider.icon, provider.displayName, Modifier.size(25.dp).clip(RoundedCornerShape(6.dp)))
@@ -691,13 +700,11 @@ internal fun HomeActions(
             size = 44.dp,
             iconSize = 22.dp,
         )
-        Image(
-            painter = painterResource(R.drawable.mome_typography_logo),
-            contentDescription = "MOME",
-            modifier = Modifier
-                .align(Alignment.Center)
-                .height(30.dp),
-            contentScale = ContentScale.Fit,
+        KrizFlixWordmark(
+            onDarkOverlay = true,
+            fontSize = 22.sp,
+            showEmblem = true,
+            modifier = Modifier.align(Alignment.Center),
         )
         Row(
             modifier = Modifier.align(Alignment.CenterEnd),
@@ -716,6 +723,52 @@ internal fun HomeActions(
             }
             HomeGlassAction(R.drawable.provider_search, "Search titles", openSearch, size = 44.dp, iconSize = 22.dp)
         }
+    }
+}
+
+@Composable
+internal fun KrizFlixWordmark(
+    onDarkOverlay: Boolean,
+    fontSize: TextUnit = 22.sp,
+    showEmblem: Boolean = false,
+    modifier: Modifier = Modifier,
+) {
+    val primaryInk = if (onDarkOverlay) Color.White else MomeOnSurface
+    val accentCrimson = Color(0xFFE50914)
+    val wordmarkShadow = if (onDarkOverlay) {
+        Shadow(color = Color.Black.copy(alpha = 0.65f), offset = Offset(0f, 2f), blurRadius = 8f)
+    } else null
+    Row(
+        modifier = modifier.semantics { contentDescription = "KrizFlix" },
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(7.dp),
+    ) {
+        if (showEmblem) {
+            Image(
+                painter = painterResource(R.drawable.krizflix_app_icon_1796758727347),
+                contentDescription = null,
+                modifier = Modifier
+                    .size(26.dp)
+                    .clip(RoundedCornerShape(7.dp))
+                    .border(0.6.dp, Color.White.copy(alpha = 0.24f), RoundedCornerShape(7.dp)),
+                contentScale = ContentScale.Crop,
+            )
+        }
+        Text(
+            text = buildAnnotatedString {
+                withStyle(SpanStyle(color = primaryInk, fontWeight = FontWeight.Black, letterSpacing = 1.2.sp)) {
+                    append("KRIZ")
+                }
+                withStyle(SpanStyle(color = accentCrimson, fontWeight = FontWeight.Black, letterSpacing = 1.2.sp)) {
+                    append("FLIX")
+                }
+            },
+            style = TextStyle(
+                fontSize = fontSize,
+                shadow = wordmarkShadow,
+            ),
+            maxLines = 1,
+        )
     }
 }
 
@@ -743,7 +796,15 @@ internal fun ProviderHero(
             onSuccess = { loadingArtwork = false },
             onError = { loadingArtwork = false },
         )
+        val context = LocalContext.current
         if (dynamicBg && palette != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && image.isNotBlank()) {
+            val blurModel = remember(context, image) {
+                ImageRequest.Builder(context)
+                    .data(image)
+                    .size(180, 240)
+                    .allowHardware(true)
+                    .build()
+            }
             Box(
                 Modifier.matchParentSize().graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }.drawWithCache {
                     val mask = Brush.verticalGradient(.55f to Color.Transparent, .85f to Color.Black)
@@ -754,25 +815,27 @@ internal fun ProviderHero(
                 },
             ) {
                 AsyncImage(
-                    model = image,
+                    model = blurModel,
                     contentDescription = null,
-                    modifier = Modifier.matchParentSize().blur(48.dp, BlurredEdgeTreatment.Rectangle),
+                    modifier = Modifier.matchParentSize().blur(14.dp, BlurredEdgeTreatment.Rectangle),
                     contentScale = ContentScale.Crop,
                 )
             }
         }
-        val scrim = if (dynamicBg && palette != null) {
-            Brush.verticalGradient(
-                .0f to Color.Black.copy(alpha = .22f),
-                .28f to Color.Black.copy(alpha = .08f),
-                .45f to Color.Transparent,
-                .65f to palette.wash.copy(.30f),
-                .82f to palette.wash.copy(.72f),
-                .94f to palette.wash.copy(.95f),
-                1f to palette.wash,
-            )
-        } else {
-            HomeHeroScrim
+        val scrim = remember(dynamicBg, palette?.wash) {
+            if (dynamicBg && palette != null) {
+                Brush.verticalGradient(
+                    .0f to Color.Black.copy(alpha = .22f),
+                    .28f to Color.Black.copy(alpha = .08f),
+                    .45f to Color.Transparent,
+                    .65f to palette.wash.copy(.30f),
+                    .82f to palette.wash.copy(.72f),
+                    .94f to palette.wash.copy(.95f),
+                    1f to palette.wash,
+                )
+            } else {
+                HomeHeroScrim
+            }
         }
         Box(Modifier.matchParentSize().background(scrim))
         Column(

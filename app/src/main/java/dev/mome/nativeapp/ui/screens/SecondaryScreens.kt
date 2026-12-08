@@ -22,9 +22,10 @@ internal fun WatchlistScreen(movies: List<Movie>, providers: List<ProviderConten
         if (movies.isEmpty() && providers.isEmpty()) {
             LibraryEmptyState(R.drawable.watch_bookmark, "Your watchlist is empty",
                 "Save a movie or show from its details page.", Modifier.fillMaxSize())
-        } else LazyVerticalGrid(GridCells.Adaptive(100.dp), modifier = Modifier.springEdge(),
-            contentPadding = PaddingValues(horizontal = 18.dp, vertical = 8.dp),
-            horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        } else {
+            LazyVerticalGrid(GridCells.Adaptive(100.dp), modifier = Modifier.springEdge(),
+                contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 18.dp),
+                horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             if (movies.isNotEmpty()) {
                 item(span = { GridItemSpan(maxLineSpan) }) { Text("Movies and shows", style = MaterialTheme.typography.titleMedium) }
                 items(movies, key = { "catalog:${it.id}" }) { movie ->
@@ -39,6 +40,7 @@ internal fun WatchlistScreen(movies: List<Movie>, providers: List<ProviderConten
                         Text(ref.provider.displayName, style = MaterialTheme.typography.labelMedium, color = MomeMuted)
                     }
                 }
+            }
             }
         }
     }

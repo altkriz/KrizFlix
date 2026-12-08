@@ -56,7 +56,7 @@ internal class NativeDownloadWorker(
     }
 
     private fun createForegroundInfo(record: NativeDownloadRecord): ForegroundInfo {
-        val channelId = "mome-downloads"
+        val channelId = "krizflix-downloads"
         val manager = applicationContext.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             manager.createNotificationChannel(NotificationChannel(channelId, "Downloads", NotificationManager.IMPORTANCE_LOW))

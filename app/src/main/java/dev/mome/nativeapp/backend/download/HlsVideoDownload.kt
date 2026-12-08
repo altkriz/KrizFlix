@@ -245,5 +245,5 @@ internal object HlsVideoDownload {
     private const val READ_TIMEOUT_MS = 45_000
     private const val MAX_PLAYLIST_BYTES = 4 * 1024 * 1024
     private const val MAX_SEGMENT_BYTES = 64 * 1024 * 1024
-    private const val USER_AGENT = "MOME/Android"
+    private const val USER_AGENT = "KrizFlix/Android"
 }

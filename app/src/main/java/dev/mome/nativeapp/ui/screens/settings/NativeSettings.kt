@@ -22,7 +22,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -38,7 +40,7 @@ private enum class Page(val title: String, val detail: String, @param:DrawableRe
     Player("Player", "Playback speed and video layout", R.drawable.ic_settings_streaming_quality),
     Subtitles("Subtitle Style", "Caption size, opacity and position", R.drawable.ic_settings_lyrics),
     Preferences("Preferences", "Navigation, privacy and downloads", R.drawable.ic_settings_equalizer),
-    About("About MOME", "Version and project information", R.drawable.ic_settings_about),
+    About("About KrizFlix", "Version, author and project information", R.drawable.ic_settings_about),
 }
 
 private val secondary: Color
@@ -48,6 +50,7 @@ private val secondary: Color
 private fun ThemeModeSelector(
     lightMode: Boolean,
     onSelectLightMode: (Boolean) -> Unit,
+    showDivider: Boolean = true,
 ) {
     Row(
         modifier = Modifier
@@ -91,7 +94,9 @@ private fun ThemeModeSelector(
             }
         }
     }
-    HorizontalDivider(Modifier.padding(start = 15.dp), thickness = .5.dp, color = MomeEdge)
+    if (showDivider) {
+        HorizontalDivider(Modifier.padding(start = 15.dp), thickness = .5.dp, color = MomeEdge)
+    }
 }
 
 @Composable
@@ -198,13 +203,8 @@ internal fun NativeSettings(
                             ThemeModeSelector(
                                 lightMode = lightMode,
                                 onSelectLightMode = setLightMode,
+                                showDivider = false,
                             )
-                            Entry(
-                                "Light Mode",
-                                R.drawable.ic_settings_liquid_glass,
-                                "Switch interface between dark and light mode",
-                                checked = lightMode,
-                            ) { setLightMode(!lightMode) }
                         }
                         Group("Interface") {
                             listOf(Page.Appearance, Page.Preferences).forEach { Entry(it.title, it.icon, it.detail) { page = it } }
@@ -286,6 +286,7 @@ internal fun NativeSettings(
                     }
                     Page.Subtitles -> SubtitleSettings(context)
                     Page.About -> {
+                        val uriHandler = LocalUriHandler.current
                         Column(
                             Modifier
                                 .fillMaxWidth()
@@ -293,27 +294,42 @@ internal fun NativeSettings(
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             androidx.compose.foundation.Image(
-                                painter = painterResource(R.drawable.mome_icon),
-                                contentDescription = "MOME Icon",
+                                painter = painterResource(R.drawable.krizflix_app_icon_1796758727347),
+                                contentDescription = "KrizFlix Icon",
                                 modifier = Modifier
-                                    .size(84.dp)
+                                    .size(88.dp)
                                     .clip(RoundedCornerShape(22.dp)),
+                                contentScale = ContentScale.Crop,
                             )
                             Spacer(Modifier.height(14.dp))
-                            androidx.compose.foundation.Image(
-                                painter = painterResource(R.drawable.mome_typography_logo),
-                                contentDescription = "MOME Logo",
-                                modifier = Modifier.height(36.dp),
+                            KrizFlixWordmark(
+                                onDarkOverlay = false,
+                                fontSize = 28.sp,
+                                showEmblem = false,
+                            )
+                            Spacer(Modifier.height(4.dp))
+                            Text(
+                                "by Kashif Raza",
+                                color = secondary,
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
                             )
                         }
                         Group("Project") {
-                            Entry("MOME", Page.About.icon, "Native Android · v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
-                            Entry("Package", R.drawable.ic_settings_ishare, BuildConfig.APPLICATION_ID)
-                            Entry("License", R.drawable.ic_settings_about, "MIT License — Free to copy and modify")
+                            Entry("KrizFlix", Page.About.icon, "Native Android · v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})")
+                            Entry("Author", R.drawable.ic_settings_about, "Kashif Raza (@altkriz)") {
+                                runCatching { uriHandler.openUri("https://github.com/altkriz") }
+                            }
+                            Entry("GitHub Repository", R.drawable.ic_settings_ishare, "github.com/altkriz/KrizFlix") {
+                                runCatching { uriHandler.openUri("https://github.com/altkriz/KrizFlix") }
+                            }
+                            Entry("Package", R.drawable.ic_settings_proxy, BuildConfig.APPLICATION_ID)
+                            Entry("License", R.drawable.ic_settings_about, "MIT License — © 2026 Kashif Raza")
                         }
                     }
                     else -> Unit
                 }
+                Spacer(Modifier.height(20.dp))
             }
         }
     }

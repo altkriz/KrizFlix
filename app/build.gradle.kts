@@ -7,7 +7,7 @@ android {
     namespace = "dev.mome.nativeapp"
     compileSdk = 35
     defaultConfig {
-        applicationId = "com.mome.tpxstudio.zraazx"
+        applicationId = "com.kriztech.krizflix"
         minSdk = 24
         targetSdk = 35
         versionCode = 2009

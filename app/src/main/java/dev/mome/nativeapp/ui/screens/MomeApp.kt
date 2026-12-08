@@ -234,8 +234,12 @@ fun MomeApp() {
             rememberSynopsisPalette(effectiveArtwork, MaterialTheme.colorScheme.background)
         } else null
 
-        val recordScaffold = if (supportsBlur && dynamicHomeScreen) Modifier
-            .onGloballyPositioned { drawerBackdropOrigin = it.positionInRoot() }
+        val showBottomBar = selected == null && selectedProviderContent == null && !searchKeyboardVisible && !showSplash
+        val recordScaffold = if (supportsBlur && dynamicHomeScreen && drawerOpen) Modifier
+            .onGloballyPositioned {
+                val p = it.positionInRoot()
+                if (p != drawerBackdropOrigin) drawerBackdropOrigin = p
+            }
             .drawWithContent {
                 drawerBackdropLayer.record { this@drawWithContent.drawContent() }
                 drawLayer(drawerBackdropLayer)
@@ -261,7 +265,7 @@ fun MomeApp() {
                             labels = labels,
                             hideDownloads = hideDownloads,
                             dynamicHomeScreen = dynamicHomeScreen,
-                            backdrop = contentLayer.takeIf { supportsBlur && dynamicHomeScreen },
+                            backdrop = contentLayer.takeIf { supportsBlur && dynamicHomeScreen && showBottomBar },
                             origin = contentOrigin,
                             palette = homePalette,
                             onSelect = { destination ->
@@ -275,17 +279,22 @@ fun MomeApp() {
                 }
             },
         ) { padding ->
-            val recordContent = if (supportsBlur && dynamicHomeScreen) Modifier
-                .onGloballyPositioned { contentOrigin = it.positionInRoot() }
+            val recordContent = if (supportsBlur && dynamicHomeScreen && showBottomBar) Modifier
+                .onGloballyPositioned {
+                    val p = it.positionInRoot()
+                    if (p != contentOrigin) contentOrigin = p
+                }
                 .drawWithContent {
                     contentLayer.record { this@drawWithContent.drawContent() }
                     drawLayer(contentLayer)
                 } else Modifier
 
+            val fullBleedBottom = dynamicHomeScreen && tab == Tab.Home && selected == null &&
+                selectedProviderContent == null && collection == null && selectedGenre == null
             Box(
                 Modifier
                     .fillMaxSize()
-                    .padding(bottom = if (dynamicHomeScreen) 0.dp else padding.calculateBottomPadding())
+                    .padding(bottom = if (fullBleedBottom) 0.dp else padding.calculateBottomPadding())
                     .then(recordContent)
             ) {
             val movie = selected
@@ -393,11 +402,6 @@ fun MomeApp() {
                         .background(Color.Black),
                 )
             }
-            androidx.compose.ui.viewinterop.AndroidView(
-                factory = { providerRuntime.createWebView(it) },
-                modifier = Modifier.size(1.dp).alpha(0f),
-                update = {},
-            )
             if (!showSplash) ProviderChallengeDialog(providerRuntime)
         } }
         ProviderDrawerPanel(
@@ -407,7 +411,7 @@ fun MomeApp() {
             dynamicHomeScreen = dynamicHomeScreen,
             amoled = amoled,
             lightMode = lightMode,
-            backdrop = drawerBackdropLayer.takeIf { supportsBlur && dynamicHomeScreen },
+            backdrop = drawerBackdropLayer.takeIf { supportsBlur && dynamicHomeScreen && drawerOpen },
             origin = drawerBackdropOrigin,
             palette = homePalette,
             onClose = { drawerOpen = false },
@@ -424,6 +428,11 @@ fun MomeApp() {
             onManageProviders = { drawerOpen = false; tab = Tab.Settings; providerManagerPage = true },
         )
     }
+    androidx.compose.ui.viewinterop.AndroidView(
+        factory = { providerRuntime.createWebView(it) },
+        modifier = Modifier.size(1.dp).alpha(0f),
+        update = {},
+    )
     if (showSplash) {
         MomeSplashScreen(
             onSplashFinished = { showSplash = false },
